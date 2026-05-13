@@ -1,0 +1,85 @@
+====================================================
+  GADA ELECTRONICS — BACKEND SETUP COMMANDS
+  (Run these in order inside the backend folder)
+====================================================
+
+STEP 1 — Install dependencies
+──────────────────────────────
+pip install Django==4.2.7
+pip install djangorestframework==3.14.0
+pip install djangorestframework-simplejwt==5.3.0
+pip install django-cors-headers==4.3.1
+pip install Pillow==10.4.0
+pip install python-decouple==3.8
+pip install whitenoise==6.6.0
+
+  OR all at once:
+pip install -r requirements.txt
+
+
+STEP 2 — Run migrations (in this exact order)
+───────────────────────────────────────────────
+python manage.py makemigrations users
+python manage.py makemigrations products
+python manage.py makemigrations orders
+python manage.py makemigrations offers
+python manage.py migrate
+
+
+STEP 3 — Create admin user + seed sample data
+───────────────────────────────────────────────
+python setup_and_seed.py
+
+
+STEP 4 — Start the server
+──────────────────────────
+python manage.py runserver
+
+
+====================================================
+  URLS
+====================================================
+Django Admin  : http://localhost:8000/django-admin/
+API Root      : http://localhost:8000/api/
+Users API     : http://localhost:8000/api/users/
+Products API  : http://localhost:8000/api/products/
+Orders API    : http://localhost:8000/api/orders/
+Offers API    : http://localhost:8000/api/offers/
+
+
+====================================================
+  ADMIN LOGIN
+====================================================
+Email    : admin@gadaelectronics.com
+Password : Admin@1234
+
+
+====================================================
+  KEY API ENDPOINTS
+====================================================
+POST  /api/users/register/         Register new user
+POST  /api/users/login/            Login → get JWT tokens
+POST  /api/users/google-auth/      Google OAuth login
+GET   /api/users/profile/          Get logged-in user profile
+GET   /api/users/admin/stats/      Dashboard stats (admin only)
+GET   /api/users/admin/list/       All users (admin only)
+
+GET   /api/products/               List products
+GET   /api/products/?category=phone  Filter by category
+GET   /api/products/featured/      Featured products
+GET   /api/products/categories_list/  All category slugs
+GET   /api/products/{slug}/        Product detail
+POST  /api/products/               Create product (admin)
+PATCH /api/products/{slug}/        Update product (admin)
+DELETE /api/products/{slug}/       Delete product (admin)
+POST  /api/products/{slug}/upload_image/  Upload image (admin)
+POST  /api/products/{slug}/add_review/    Add review (logged in)
+
+GET   /api/orders/                 My orders (or all for admin)
+POST  /api/orders/                 Place order
+PATCH /api/orders/{id}/update_status/  Update status (admin)
+
+GET   /api/offers/hero-slides/     Hero slides
+POST  /api/offers/hero-slides/     Create slide (admin)
+GET   /api/offers/                 Active offers
+POST  /api/offers/                 Create offer (admin)
